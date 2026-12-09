@@ -1,6 +1,6 @@
-"""core/fs_ops.py —— 新建文件/目录、单个重命名、名称合法性校验。
+"""core/file_ops.py —— 新建文件/目录、单个重命名、名称合法性校验。
 
-不依赖界面，可供界面层与自测脚本复用。
+不依赖界面，可供界面层与测试模块复用。
 """
 import os
 from pathlib import Path

@@ -1,13 +1,19 @@
-"""core/_selftest.py —— fs_ops.py 自测脚本。
+r"""tests/test_file_ops.py —— core/file_ops.py 自测脚本。
 
-用法: python core/_selftest.py
+用法: .\.venv\Scripts\python.exe tests\test_file_ops.py
 用临时目录验证: 合法/非法名、重名、新建后的存在性。
 """
+import sys
 import tempfile
 from pathlib import Path
 
-from fs_ops import (FsError, create_dir, create_file, is_valid_name,
-                    rename_item)
+# 无论从哪里运行，都能引入项目根目录下的 core 包
+_PROJECT_ROOT = str(Path(__file__).resolve().parents[1])
+if _PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT)
+
+from core.file_ops import (FsError, create_dir, create_file, is_valid_name,
+                           rename_item)
 
 PASS = 0
 

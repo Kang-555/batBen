@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from core import fs_ops
+from core import file_ops
 from core.batch_rename import RenameRule, execute_plan, plan_renames
 
 class RenameDialog(QDialog):
@@ -162,7 +162,7 @@ class RenameDialog(QDialog):
 
     def _recompute(self):
         try:
-            _, files = fs_ops.list_entries(self.current_dir)
+            _, files = file_ops.list_entries(self.current_dir)
             self.items = plan_renames(files, self._rule())
         except Exception as e:  # 目录失效等
             QMessageBox.warning(self, "批量重命名", str(e))

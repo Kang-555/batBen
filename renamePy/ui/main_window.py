@@ -10,7 +10,7 @@ from PySide6.QtWidgets import (
     QToolBar, QTreeView,
 )
 
-from core import fs_ops
+from core import file_ops
 from ui.new_item_dialog import NewItemDialog
 from ui.rename_dialog import RenameDialog
 
@@ -155,7 +155,7 @@ class MainWindow(QMainWindow):
     def _reload_table(self):
         self._loading = True
         self.table.setRowCount(0)
-        dirs, files = fs_ops.list_entries(self.current_dir)
+        dirs, files = file_ops.list_entries(self.current_dir)
         entries = [(d, True) for d in dirs] + [(f, False) for f in files]
 
         self.table.setRowCount(len(entries))
@@ -222,8 +222,8 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage("名称不能为空", 3000)
             return
         try:
-            fs_ops.rename_item(old_path, new_text)
-        except fs_ops.FsError as e:
+            file_ops.rename_item(old_path, new_text)
+        except file_ops.FsError as e:
             QMessageBox.warning(self, "重命名失败", str(e))
             self._reload_table()
             return

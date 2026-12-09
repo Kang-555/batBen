@@ -5,7 +5,7 @@ from PySide6.QtWidgets import (
     QLineEdit, QRadioButton, QVBoxLayout,
 )
 
-from core import fs_ops
+from core import file_ops
 
 
 class NewItemDialog(QDialog):
@@ -63,10 +63,10 @@ class NewItemDialog(QDialog):
             return
         try:
             if self.rb_file.isChecked():
-                self.created_path = fs_ops.create_file(self.current_dir, name)
+                self.created_path = file_ops.create_file(self.current_dir, name)
             else:
-                self.created_path = fs_ops.create_dir(self.current_dir, name)
-        except fs_ops.FsError as e:
+                self.created_path = file_ops.create_dir(self.current_dir, name)
+        except file_ops.FsError as e:
             self.lbl_error.setText(str(e))
             return
         self.accept()

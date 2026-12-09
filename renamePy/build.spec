@@ -1,11 +1,20 @@
 # -*- mode: python ; coding: utf-8 -*-
+# 打包配置：pyinstaller --noconfirm --clean build.spec
 
 
 a = Analysis(
     ['main.py'],
     pathex=[],
-    binaries=[],
-    datas=[],
+    # 外部 exe/dll： ('bin/rename.exe', 'bin') 形式
+    binaries=[
+        # ('bin/rename.exe', 'bin'),
+    ],
+    # 脚本/资源文件：形式
+    datas=[
+        # ('bin/*.ps1', 'bin'),
+        # ('bin/*.bat', 'bin'),
+         ('resources/icon.ico', 'resources') 
+    ],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

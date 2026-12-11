@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# PyInstaller 打包中间产物与输出
+build/
+dist/
+*.spec
+!ps1ben/*.ps1
+
+# 第三方大二进制（FFmpeaCommand 开发态依赖，放仓库外单独获取）
+FFmpeaCommand/bin/
+
+# 运行时输出
+output/
+
+# 运行时日志
+*.log
+
+# 系统文件
+.DS_Store
+*.swp
+Thumbs.db
